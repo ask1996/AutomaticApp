@@ -2,6 +2,20 @@
 
 Notable changes to the simulator. Dates are when the change reached `main`.
 
+## 2026-12-19
+
+### Added
+
+- A Python package, `sdcar`, under `python/`. It has ports of the
+  geometry helpers, the ray sensor and the neural network, with tests and
+  its own CI job. The browser simulator is unchanged.
+- `docs/ROADMAP.md` with the plan for the next phases of the project.
+- `docs/DEPLOYMENTS.md`, a log of which branch reached `main` on which day.
+
+### Fixed
+
+- `package.json` pointed at a repository called AutomaticCarApp.
+
 ## 2026-12-17
 
 ### Added
