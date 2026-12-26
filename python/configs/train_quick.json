@@ -1,0 +1,7 @@
+{
+  "generations": 5,
+  "population": 20,
+  "max_frames": 1200,
+  "benchmark_roads": 3,
+  "rng_seed": "quick"
+}

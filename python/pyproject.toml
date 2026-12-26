@@ -5,11 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sdcar"
 version = "0.1.0"
-description = "Python side of the self-driving car project: geometry, sensors and the car's neural network"
+description = "Python side of the self-driving car project: headless simulator, training, control, estimation and planning"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = []
+
+[project.scripts]
+sdcar = "sdcar.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]

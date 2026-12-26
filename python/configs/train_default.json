@@ -1,0 +1,17 @@
+{
+  "generations": 30,
+  "population": 60,
+  "mutation_rate": 0.15,
+  "adaptive_mutation": true,
+  "elite_fraction": 0.05,
+  "tournament_size": 3,
+  "layers": [5, 6, 4],
+  "course_seed": "1",
+  "new_road_each_generation": true,
+  "ramp_distance": 8000,
+  "max_frames": 3600,
+  "stall_frames": 300,
+  "rng_seed": "train",
+  "workers": 1,
+  "benchmark_roads": 10
+}
