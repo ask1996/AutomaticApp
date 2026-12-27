@@ -183,7 +183,17 @@ npm run check   # syntax-check every script that index.html loads
 ```
 
 GitHub Actions runs the same tests on Node 18, 20 and 22 for every push to
-`main` and every pull request (`.github/workflows/test.yml`).
+`main` and every pull request (`.github/workflows/test.yml`). Python
+checks are described in the Python package section below.
+
+## Python package
+
+`python/` holds the Python side of the project, a package called `sdcar`:
+the browser simulator ported so it runs headless (same scores for the same
+brain and seed), a training command, vehicle control, Kalman filters and
+path planning. See [`python/README.md`](python/README.md) for setup,
+[`docs/python/MODULES.md`](docs/python/MODULES.md) for what each part
+does, and [`docs/ROADMAP.md`](docs/ROADMAP.md) for where it is going.
 
 ## Checkpoint files
 
