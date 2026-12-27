@@ -2,6 +2,26 @@
 
 Notable changes to the simulator. Dates are when the change reached `main`.
 
+## 2026-12-20
+
+### Added
+
+- `sdcar.sim`: the browser simulator in Python (seeded random numbers,
+  car physics, endless traffic, benchmark). It gives exactly the same
+  distances as the browser for the same brain and seed, checked against
+  numbers produced by the JS code.
+- `sdcar.training` and the `sdcar` command: the genetic algorithm and a
+  headless training loop with JSON configs (`python/configs/`). Brains it
+  saves load in the browser.
+- `sdcar.control`: kinematic bicycle model, PID speed control, pure
+  pursuit and Stanley steering.
+- `sdcar.fusion`: Kalman filter and a GPS/IMU extended Kalman filter that
+  rejects GPS jumps.
+- `sdcar.planning`: A* on an occupancy grid, path smoothing and a speed
+  profile.
+- `python/examples/plan_and_track.py`, which runs planning, estimation and
+  control together, and `docs/python/MODULES.md` describing each part.
+
 ## 2026-12-19
 
 ### Added

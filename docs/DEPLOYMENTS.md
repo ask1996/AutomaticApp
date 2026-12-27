@@ -24,34 +24,76 @@ How to add an entry:
 
 ---
 
-## 2026-12-19: docs/roadmap-and-deploy-log
+## 2026-12-20: feat/estimation-and-planning
 
 - PR: _add after merging_
 - Commits:
-  - docs: add a seven phase roadmap
-  - docs: describe the Python package in the README
-  - docs: start a deployment log and changelog entry
+  - feat(fusion): Kalman filter and GPS/IMU extended Kalman filter
+  - feat(planning): A* on an occupancy grid, smoothing and speed profile
+  - feat(examples): plan, estimate and track demo, with module docs
+- Checks: Python 3.10 to 3.13
+- Notes: needs feat/vehicle-control merged first (the filters and the
+  planner use `sdcar.control.path`).
+
+## 2026-12-20: feat/vehicle-control
+
+- PR: _add after merging_
+- Commits:
+  - feat(control): reference path and kinematic bicycle model
+  - feat(control): PID, pure pursuit and Stanley controllers
+- Checks: Python 3.10 to 3.13
+- Notes: none
+
+## 2026-12-20: feat/headless-training
+
+- PR: _add after merging_
+- Commits:
+  - feat(training): port the genetic algorithm
+  - feat(training): headless trainer with JSON configs and an sdcar command
+- Checks: Python 3.10 to 3.13
+- Notes: changes `python/pyproject.toml` (adds the `sdcar` command), so
+  run `pip install -e ".[dev]"` again after pulling.
+
+## 2026-12-20: feat/headless-sim
+
+- PR: _add after merging_
+- Commits:
+  - feat(sim): port seeded random numbers, road and car physics
+  - feat(sim): port the endless traffic generator
+  - feat(sim): headless benchmark that matches the browser's scores
+- Checks: Python 3.10 to 3.13
+- Notes: parity with the browser is checked against
+  `python/tests/fixtures/js_parity.json`. Regenerate it with
+  `node python/tools/make_parity_fixture.js` if `src/core` changes.
+
+## 2026-12-19: docs/roadmap-and-deploy-log
+
+- PR: https://github.com/ask1996/AutomaticApp/pull/6
+- Commits:
+  - 6c294db adding next roadmap and deployment documentation
 - Checks: Tests (Node)
 - Notes: Documentation only.
 
 ## 2026-12-19: feat/python-core
 
-- PR: _add after merging_
+- PRs: https://github.com/ask1996/AutomaticApp/pull/3,
+  https://github.com/ask1996/AutomaticApp/pull/4,
+  https://github.com/ask1996/AutomaticApp/pull/5
 - Commits:
-  - build: add the sdcar Python package skeleton
-  - feat(python): port lerp and segment intersection
-  - feat(python): port the neural network
-  - feat(python): port the ray sensor
-  - ci: run pytest and ruff on Python changes
+  - 512179a Add python package skeleton
+  - 0a0313a port lerp and segment intersection
+  - c4e0a22 Adding nueral network and ray sensor
+  - 4267780 fix: rename _init_.py to __init__.py
 - Checks: Tests (Node), Python 3.10 to 3.13
-- Notes: First Python code in the repo. Network output checked against the
-  JS version with the same random numbers.
+- Notes: merged in three PRs from the same branch. `_init_.py` had to be
+  renamed; `python/tests/test_layout.py` (added with feat/headless-sim)
+  now catches that mistake.
 
 ## 2026-12-19: chore/repo-housekeeping
 
-- PR: _add after merging_
+- PR: https://github.com/ask1996/AutomaticApp/pull/2
 - Commits:
-  - chore: point package.json at the right repository
-  - chore: ignore Python build and cache files
+  - 816ff74 chore: point package.json at the renamed repository
+  - 9d73f8a ignore python build and cache files
 - Checks: Tests (Node)
 - Notes: none
