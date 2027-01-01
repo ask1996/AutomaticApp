@@ -9,7 +9,7 @@ description = "Python side of the self-driving car project: headless simulator, 
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-dependencies = []
+dependencies = ["numpy>=1.26"]
 
 [project.scripts]
 sdcar = "sdcar.cli:main"
